@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/marslo/gh-new/compare/v1.2.0...v1.2.1) (2026-12-12)
+
+### Bug Fixes
+
+* **pr**, **body**: link only whole-word JIRA IDs so dashed IDs like `CVE-2018-20225` are no longer split into a bogus link ([a8e1bcd](https://github.com/marslo/gh-new/commit/a8e1bcdcb3ff369aab90d2fa99a1ca3ddeb63a98))
+* **push**: abort PR creation with an error when pushing the branch fails instead of silently continuing ([46fd735](https://github.com/marslo/gh-new/commit/46fd7352c22aeb5ebd13a2f50a2d6e178a14825c))
+
 ## [1.2.0](https://github.com/marslo/gh-new/compare/v1.1.0...v1.2.0) (2026-10-22)
 
 ### Features
