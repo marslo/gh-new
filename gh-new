@@ -111,10 +111,12 @@ function isPushed() {
     [[ "${lhash}" != "${rhash}" ]] && note='local differs from remote'
   fi
 
-  test -n "${note}" && {
+  if test -n "${note}"; then
     show info "pushing branch \`$(c 0Yi)${branch}$(c 0Wdi)\` (${note}) ..."
-    git push -u origin "${branch}:refs/heads/${branch}" >/dev/null
-  } || :
+    # a failed push ( e.g. non-fast-forward ) aborts here; the git error stays on stderr
+    git push -u origin "${branch}:refs/heads/${branch}" >/dev/null ||
+      show error "failed to push branch \`$(c 0Yi)${branch}$(c 0Wdi)\`, aborting PR creation"
+  fi
 }
 
 # print the PR title summarized by `claude -p` from the commit messages; empty on any failure
