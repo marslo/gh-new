@@ -248,7 +248,11 @@ function prCmd() {
   test -z "${body}" && body="auto-generated PR from commit: '${title}'"
 
   local url="${JIRA_URL:-https://jira.domain.com}"
-  body=$(echo "${body}" | sed -E "s#(^|[^A-Za-z0-9])([A-Z][A-Z0-9]+-[0-9]+)#\1[\2](${url}/browse/\2)#g")
+  # link JIRA IDs ( KEY-123 as a whole word ); a longer dashed token ( e.g. CVE-2018-20225 ) is no ID: its first dash is masked ( \001 ) while linking
+  local mask=$'\001'
+  body=$(echo "${body}" | sed -E -e "s#([A-Z][A-Z0-9]+)-([0-9]+-[A-Za-z0-9])#\1${mask}\2#g" \
+                                 -e "s#(^|[^A-Za-z0-9])([A-Z][A-Z0-9]+-[0-9]+)#\1[\2](${url}/browse/\2)#g" \
+                                 -e "s#${mask}#-#g")
 
   # shellcheck disable=SC2034
   arrRef=( gh pr create
